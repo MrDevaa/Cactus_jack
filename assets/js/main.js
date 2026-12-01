@@ -1,81 +1,201 @@
-/*=============== SHOW MENU ===============*/
-const navMenu = document.getElementById('nav-menu'),
-      navToggle = document.getElementById('nav-toggle'),
-      navClose = document.getElementById('nav-close')
+/**
+ * Cactus — main script (loaded with `defer`).
+ * Classic script rather than an ES module so the page also works when
+ * index.html is opened directly from disk (file://).
+ * No dependencies: ScrollReveal is replaced by IntersectionObserver.
+ */
+"use strict";
 
-/* Menu show */
-if(navToggle){
-    navToggle.addEventListener('click', () =>{
-        navMenu.classList.add('show-menu')
-    })
-}
+(() => {
+  const DESKTOP_QUERY = window.matchMedia("(min-width: 1150px)");
+  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/* Menu hidden */
-if(navClose){
-    navClose.addEventListener('click', () =>{
-        navMenu.classList.remove('show-menu')
-    })
-}
+  /* =============== MOBILE MENU =============== */
+  function initMenu() {
+    const menu = document.getElementById("nav-menu");
+    const toggle = document.getElementById("nav-toggle");
+    const close = document.getElementById("nav-close");
+    if (!menu || !toggle || !close) return;
 
-/*=============== REMOVE MENU MOBILE ===============*/
-const navLink = document.querySelectorAll('.nav__link')
+    const isOpen = () => menu.classList.contains("is-open");
 
-const linkAction = () =>{
-    const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
-    navMenu.classList.remove('show-menu')
-}
-navLink.forEach(n => n.addEventListener('click', linkAction))
+    const setOpen = (open, { restoreFocus = false } = {}) => {
+      menu.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 
-/*=============== ADD BLUR HEADER ===============*/
-const blurHeader = () =>{
-    const header = document.getElementById('header')
-    // Add a class if the bottom offset is greater than 50 of the viewport
-    this.scrollY >= 50 ? header.classList.add('blur-header') 
-                       : header.classList.remove('blur-header')
-}
-window.addEventListener('scroll', blurHeader)
+      if (open) {
+        menu.querySelector(".nav__link")?.focus();
+      } else if (restoreFocus) {
+        toggle.focus();
+      }
+    };
 
-/*=============== SHOW SCROLL UP ===============*/ 
-const scrollUp = () =>{
-	const scrollUp = document.getElementById('scroll-up')
-    // When the scroll is higher than 350 viewport height, add the show-scroll class to the a tag with the scrollup class
-	this.scrollY >= 350 ? scrollUp.classList.add('show-scroll')
-						: scrollUp.classList.remove('show-scroll')
-}
-window.addEventListener('scroll', scrollUp)
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    close.addEventListener("click", () => setOpen(false, { restoreFocus: true }));
 
-/*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
-const sections = document.querySelectorAll('section[id]')
-    
-const scrollActive = () =>{
-  	const scrollDown = window.scrollY
+    // Close after choosing a section
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest(".nav__link")) setOpen(false);
+    });
 
-	sections.forEach(current =>{
-		const sectionHeight = current.offsetHeight,
-			  sectionTop = current.offsetTop - 58,
-			  sectionId = current.getAttribute('id'),
-			  sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
+    // Close with Escape
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) setOpen(false, { restoreFocus: true });
+    });
 
-		if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-			sectionsClass.classList.add('active-link')
-		}else{
-			sectionsClass.classList.remove('active-link')
-		}                                                    
-	})
-}
-window.addEventListener('scroll', scrollActive)
+    // Close when clicking outside the panel
+    document.addEventListener("click", (event) => {
+      if (isOpen() && !menu.contains(event.target) && !toggle.contains(event.target)) {
+        setOpen(false);
+      }
+    });
 
-/*=============== SCROLL REVEAL ANIMATION ===============*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '80px',
-    duration:'2500',
-    delay:'300',
-    // reset: true, // Animations repeat
-})
+    // Reset state when switching to the desktop layout
+    DESKTOP_QUERY.addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
 
-sr.reveal(`.home__img, .new__data, .care__img, .contact__content, .footer`)
-sr.reveal(`.home__data, .care__list, .contact__img`, {delay: 500})
-sr.reveal(`.new__card`, {delay: 500, interval: 100})
-sr.reveal(`.shop__card`, {interval: 100})
+  /* =============== HEADER BLUR + SCROLL-UP BUTTON =============== */
+  function initScrollState() {
+    const header = document.getElementById("header");
+    const scrollUp = document.getElementById("scroll-up");
+
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      header?.classList.toggle("is-scrolled", y >= 50);
+      scrollUp?.classList.toggle("is-visible", y >= 350);
+      ticking = false;
+    };
+
+    // Throttle to one update per animation frame
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+
+    update(); // correct state on load (e.g. page reloaded mid-scroll)
+  }
+
+  /* =============== ACTIVE NAV LINK =============== */
+  function initActiveLink() {
+    const links = new Map(
+      [...document.querySelectorAll(".nav__link")].map((link) => [
+        link.getAttribute("href").slice(1),
+        link,
+      ]),
+    );
+    const sections = document.querySelectorAll("main section[id]");
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const setActive = (id) => {
+      links.forEach((link, linkId) => {
+        const active = linkId === id;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    // A section is "current" when it crosses the middle line of the viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  /* =============== SCROLL REVEAL =============== */
+  function initReveal() {
+    const items = document.querySelectorAll("[data-reveal]");
+    const revealAll = () => items.forEach((el) => el.classList.add("is-revealed"));
+
+    if (REDUCED_MOTION.matches || !("IntersectionObserver" in window)) {
+      revealAll();
+      return;
+    }
+
+    // Base delay from data-reveal-delay="200" (ms)
+    items.forEach((el) => {
+      const delay = Number(el.dataset.revealDelay) || 0;
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+    });
+
+    // Stagger children of a group (cards appear one after another)
+    document.querySelectorAll("[data-reveal-group]").forEach((group) => {
+      group.querySelectorAll(":scope > [data-reveal]").forEach((el, index) => {
+        el.style.setProperty("--reveal-delay", `${index * 120}ms`);
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          obs.unobserve(entry.target); // animate once
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -5% 0px" },
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  /* =============== CART (front-end only demo) =============== */
+  function initCart() {
+    const count = document.getElementById("cart-count");
+    const link = document.getElementById("cart-link");
+    const status = document.getElementById("cart-status");
+    if (!count || !link) return;
+
+    let items = 0;
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-add-to-cart]");
+      if (!button) return;
+
+      items += 1;
+      const label = `Cart, ${items} item${items > 1 ? "s" : ""}`;
+
+      count.textContent = String(items);
+      count.hidden = false;
+      link.setAttribute("aria-label", label);
+
+      // Replay the bump animation
+      count.classList.remove("is-bumped");
+      void count.offsetWidth;
+      count.classList.add("is-bumped");
+
+      if (status) status.textContent = `${button.dataset.addToCart} added to cart. ${label}.`;
+    });
+  }
+
+  /* =============== FOOTER YEAR =============== */
+  function initYear() {
+    const year = document.getElementById("year");
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  /* =============== INIT =============== */
+  initMenu();
+  initScrollState();
+  initActiveLink();
+  initReveal();
+  initCart();
+  initYear();
+})();

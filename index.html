@@ -1,316 +1,365 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!--=============== FAVICON ===============-->
+    <title>Cactus — Ornamental plants for your home</title>
+    <meta
+      name="description"
+      content="Original ornamental cacti and succulents designed in-house. Discover our new plants, shop the best sellers and learn how to care for your cactus."
+    />
+    <meta name="theme-color" content="#121316" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph (link previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cactus — Ornamental plants for your home" />
+    <meta
+      property="og:description"
+      content="Original ornamental cacti and succulents designed in-house."
+    />
+    <meta property="og:image" content="preview.png" />
+
+    <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+
+    <!-- Tells CSS that JavaScript is available (enables reveal animations without a flash). -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="shortcut icon"
-      href="assets/img/favicon.png"
-      type="image/x-icon"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
     />
 
-    <!--=============== REMIXICONS ===============-->
+    <!-- Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.1.0/remixicon.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
 
-    <!--=============== CSS ===============-->
     <link rel="stylesheet" href="assets/css/styles.css" />
 
-    <title>Responsive cactus website - Bedimcode</title>
+    <!-- defer: downloads in parallel, runs after the HTML is parsed -->
+    <script src="assets/js/main.js" defer></script>
   </head>
+
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!--==================== HEADER ====================-->
-    <header class="header " id="header">
-      <nav class="nav conatiner">
-        <a href="#" class="nav__logo">
-           <img class="nav__img" src="./assets/img/DClogo.png" alt="logodc">
+    <header class="header" id="header">
+      <nav class="nav container" aria-label="Main">
+        <a href="#home" class="nav__logo">
+          <img
+            class="nav__logo-img"
+            src="assets/img/DClogo.png"
+            alt="Cactus — home"
+            width="527"
+            height="474"
+          />
         </a>
 
         <div class="nav__menu" id="nav-menu">
           <ul class="nav__list">
-            <li class="nav__item">
-              <a href="#home" class="nav__link active-link">Home</a>
-            </li>
-
-            <li class="nav__item">
-              <a href="#new" class="nav__link">News</a>
-            </li>
-
-            <li class="nav__item">
-              <a href="#shop" class="nav__link">Shop</a>
-            </li>
-
-            <li class="nav__item">
-              <a href="#care" class="nav__link">Care</a>
-            </li>
-
-            <li class="nav__item">
-              <a href="#contact" class="nav__link">Contact</a>
-            </li>
+            <li><a href="#home" class="nav__link">Home</a></li>
+            <li><a href="#new" class="nav__link">News</a></li>
+            <li><a href="#shop" class="nav__link">Shop</a></li>
+            <li><a href="#care" class="nav__link">Care</a></li>
+            <li><a href="#contact" class="nav__link">Contact</a></li>
           </ul>
 
-          <!-- Close button -->
-
-          <div class="nav__close" id="nav-close"> 
-            <i class="ri-close-line"></i> 
-          </div>
+          <button type="button" class="nav__close icon-button" id="nav-close" aria-label="Close menu">
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
         </div>
 
         <div class="nav__actions">
-               <i class="ri-user-line"></i>
-               <i class="ri-shopping-cart-line"></i>
+          <a href="#shop" class="nav__cart icon-button" aria-label="Cart, 0 items" id="cart-link">
+            <i class="ri-shopping-cart-line" aria-hidden="true"></i>
+            <span class="nav__cart-count" id="cart-count" hidden>0</span>
+          </a>
 
-
-            <!--Toggle button-->
-            <div class="nav__toggle" id="nav-toggle">
-              <i class="ri-menu-line"></i>
-            </div>
+          <button
+            type="button"
+            class="nav__toggle icon-button"
+            id="nav-toggle"
+            aria-label="Open menu"
+            aria-controls="nav-menu"
+            aria-expanded="false"
+          >
+            <i class="ri-menu-line" aria-hidden="true"></i>
+          </button>
         </div>
       </nav>
     </header>
-    <!--=====================MAIN=====================-->
-    <main class="main">
-      <!--=====================HOME=====================-->
-      <!--==================== HOME ====================-->
-      <section class="home section" id="home">
-        <div class="home__container container grid">
-          <img src="assets/img/home-cactus.png" alt="image" class="home__img">
 
-          <div class="home__data">
-            <h1 class="home__title">
-              ORNAMENTAL <br>
-              <span>PLANTS</span> FOR <br> YOUR HOME <br>
+    <!--==================== MAIN ====================-->
+    <main class="main" id="main">
+      <!--==================== HOME ====================-->
+      <section class="home section" id="home" aria-labelledby="home-title">
+        <div class="home__container container grid">
+          <img
+            class="home__img"
+            src="assets/img/home-cactus.png"
+            alt="Smiling cactus in a terracotta pot"
+            width="1200"
+            height="1534"
+            fetchpriority="high"
+            data-reveal
+          />
+
+          <div class="home__data" data-reveal data-reveal-delay="200">
+            <h1 class="home__title" id="home-title">
+              Ornamental <br />
+              <span class="accent">plants</span> for <br />
+              your home
             </h1>
 
             <p class="home__description">
-              We design ornamental plants for your 
-              home in-house for an original style and 
-              quality you won't find anywhere else.
+              We design ornamental plants for your home in-house for an original
+              style and quality you won't find anywhere else.
             </p>
 
             <div class="home__buttons">
-              <a href="#" class="button">
-                <span>
+              <a href="#shop" class="button">
+                <span class="button__icon" aria-hidden="true">
                   <i class="ri-arrow-right-line"></i>
                 </span>
-                GO TO SHOP
+                Go to shop
               </a>
 
-              <a href="#" class="button__link">MORE DETAILS</a>
+              <a href="#new" class="button-link">More details</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!--==================== NEWS ====================-->
-      <section class="new section" id="new">
+      <!--==================== NEW ====================-->
+      <section class="new section" id="new" aria-labelledby="new-title">
         <div class="new__container container grid">
-          <div class="new__data">
-            <h2 class="section__title">
-              NEW PLANTS FOR <br> YOUR HOME
+          <div class="new__data" data-reveal>
+            <h2 class="section__title" id="new-title">
+              New plants for <br />
+              your home
             </h2>
 
             <p class="new__description">
-              Select new ornamental plants for home 
-              decoration and obtain an atmosphere of 
-              harmony and freshness.
+              Select new ornamental plants for home decoration and obtain an
+              atmosphere of harmony and freshness.
             </p>
           </div>
 
-          <div class="new__content grid">
-            <article class="new__card">
-              <img src="assets/img/new-cactus-1.png" alt="image" class="new__img">
-              <h2 class="new__title">
-                Gymnocalycium Cactuss
-              </h2>
-            </article>
+          <ul class="new__content grid" role="list" data-reveal-group>
+            <li class="new__card" data-reveal>
+              <img
+                class="new__img"
+                src="assets/img/new-cactus-1.png"
+                alt=""
+                width="600"
+                height="634"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="new__title">Gymnocalycium Cactus</h3>
+            </li>
 
-            <article class="new__card">
-              <img src="assets/img/new-cactus-2.png" alt="image" class="new__img">
-              <h2 class="new__title">
-                Lily Pad Succulent
-              </h2>
-            </article>
+            <li class="new__card" data-reveal>
+              <img
+                class="new__img"
+                src="assets/img/new-cactus-2.png"
+                alt=""
+                width="600"
+                height="634"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="new__title">Lily Pad Succulent</h3>
+            </li>
 
-            <article class="new__card">
-              <img src="assets/img/new-cactus-3.png" alt="image" class="new__img">
-              <h2 class="new__title">
-                Rebutia Cactus
-              </h2>
-            </article>
-          </div>
+            <li class="new__card" data-reveal>
+              <img
+                class="new__img"
+                src="assets/img/new-cactus-3.png"
+                alt=""
+                width="600"
+                height="634"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="new__title">Rebutia Cactus</h3>
+            </li>
+          </ul>
         </div>
       </section>
 
       <!--==================== SHOP ====================-->
-      <section class="shop section" id="shop">
-        <h2 class="section__title">
-          THE BEST PLANTS
-        </h2>
+      <section class="shop section" id="shop" aria-labelledby="shop-title">
+        <h2 class="section__title" id="shop-title">The best plants</h2>
 
-        <div class="shop__container container grid">
-          <article class="shop__card">
-            <img src="assets/img/shop-cactus-1.png" alt="image" class="shop__img">
-
-            <h3 class="shop__title">Gymnocalycium <br> Cactus</h3>
-            <span class="shop__price">$15</span>
-
-            <button class="shop__button">
-              <i class="ri-shopping-bag-line"></i>
+        <ul class="shop__container container grid" role="list" data-reveal-group>
+          <li class="shop__card" data-reveal>
+            <img class="shop__img" src="assets/img/shop-cactus-1.png" alt="" width="600" height="634" loading="lazy" decoding="async" />
+            <h3 class="shop__title">Gymnocalycium <br />Cactus</h3>
+            <p class="shop__price"><data value="15">$15</data></p>
+            <button type="button" class="shop__button" data-add-to-cart="Gymnocalycium Cactus" aria-label="Add Gymnocalycium Cactus to cart">
+              <i class="ri-shopping-bag-line" aria-hidden="true"></i>
             </button>
-          </article>
+          </li>
 
-          <article class="shop__card">
-            <img src="assets/img/shop-cactus-2.png" alt="image" class="shop__img">
-
-            <h3 class="shop__title">Echeveria <br> Succulent</h3>
-            <span class="shop__price">$10</span>
-
-            <button class="shop__button">
-              <i class="ri-shopping-bag-line"></i>
+          <li class="shop__card" data-reveal>
+            <img class="shop__img" src="assets/img/shop-cactus-2.png" alt="" width="600" height="634" loading="lazy" decoding="async" />
+            <h3 class="shop__title">Echeveria <br />Succulent</h3>
+            <p class="shop__price"><data value="10">$10</data></p>
+            <button type="button" class="shop__button" data-add-to-cart="Echeveria Succulent" aria-label="Add Echeveria Succulent to cart">
+              <i class="ri-shopping-bag-line" aria-hidden="true"></i>
             </button>
-          </article>
+          </li>
 
-          <article class="shop__card">
-            <img src="assets/img/shop-cactus-3.png" alt="image" class="shop__img">
-
-            <h3 class="shop__title">Ferocactus <br> Cactus</h3>
-            <span class="shop__price">$15</span>
-
-            <button class="shop__button">
-              <i class="ri-shopping-bag-line"></i>
+          <li class="shop__card" data-reveal>
+            <img class="shop__img" src="assets/img/shop-cactus-3.png" alt="" width="600" height="634" loading="lazy" decoding="async" />
+            <h3 class="shop__title">Ferocactus <br />Cactus</h3>
+            <p class="shop__price"><data value="15">$15</data></p>
+            <button type="button" class="shop__button" data-add-to-cart="Ferocactus Cactus" aria-label="Add Ferocactus Cactus to cart">
+              <i class="ri-shopping-bag-line" aria-hidden="true"></i>
             </button>
-          </article>
+          </li>
 
-          <article class="shop__card">
-            <img src="assets/img/shop-cactus-4.png" alt="image" class="shop__img">
-
-            <h3 class="shop__title">Key Lime Pie <br> Succulent</h3>
-            <span class="shop__price">$10</span>
-
-            <button class="shop__button">
-              <i class="ri-shopping-bag-line"></i>
+          <li class="shop__card" data-reveal>
+            <img class="shop__img" src="assets/img/shop-cactus-4.png" alt="" width="600" height="634" loading="lazy" decoding="async" />
+            <h3 class="shop__title">Key Lime Pie <br />Succulent</h3>
+            <p class="shop__price"><data value="10">$10</data></p>
+            <button type="button" class="shop__button" data-add-to-cart="Key Lime Pie Succulent" aria-label="Add Key Lime Pie Succulent to cart">
+              <i class="ri-shopping-bag-line" aria-hidden="true"></i>
             </button>
-          </article>
+          </li>
 
-          <article class="shop__card">
-            <img src="assets/img/shop-cactus-5.png" alt="image" class="shop__img">
-
-            <h3 class="shop__title">Melocactus <br> Cactus</h3>
-            <span class="shop__price">$15</span>
-
-            <button class="shop__button">
-              <i class="ri-shopping-bag-line"></i>
+          <li class="shop__card" data-reveal>
+            <img class="shop__img" src="assets/img/shop-cactus-5.png" alt="" width="600" height="634" loading="lazy" decoding="async" />
+            <h3 class="shop__title">Melocactus <br />Cactus</h3>
+            <p class="shop__price"><data value="15">$15</data></p>
+            <button type="button" class="shop__button" data-add-to-cart="Melocactus Cactus" aria-label="Add Melocactus Cactus to cart">
+              <i class="ri-shopping-bag-line" aria-hidden="true"></i>
             </button>
-          </article>
+          </li>
+        </ul>
 
-        </div>
+        <!-- Announces cart updates to screen readers -->
+        <p class="visually-hidden" id="cart-status" role="status"></p>
       </section>
 
       <!--==================== CARE ====================-->
-      <section class="care section" id="care">
-        <h2 class="section__title">
-          CARE AND HEALTH FOR <br> YOUR CACTUS
+      <section class="care section" id="care" aria-labelledby="care-title">
+        <h2 class="section__title" id="care-title">
+          Care and health for <br />
+          your cactus
         </h2>
 
         <div class="care__container container grid">
-          <img src="assets/img/care-cactus.png" alt="image" class="care__img">
+          <img
+            class="care__img"
+            src="assets/img/care-cactus.png"
+            alt="Happy cactus in a pot, arms open"
+            width="1200"
+            height="1300"
+            loading="lazy"
+            decoding="async"
+            data-reveal
+          />
 
-          <ul class="care__list">
+          <ul class="care__list" role="list" data-reveal data-reveal-delay="200">
             <li class="care__item">
-              <i class="ri-checkbox-fill"></i>
-              <p>
-                In cold times, add water once a month 
-                and during the summer do it when the 
-                soil is very dry.
-              </p>
+              <i class="ri-checkbox-fill" aria-hidden="true"></i>
+              <p>In cold times, add water once a month and during the summer do it when the soil is very dry.</p>
             </li>
-
             <li class="care__item">
-              <i class="ri-checkbox-fill"></i>
-              <p>
-                Have good drainage so that the cactus 
-                does not accumulate water.
-              </p>
+              <i class="ri-checkbox-fill" aria-hidden="true"></i>
+              <p>Have good drainage so that the cactus does not accumulate water.</p>
             </li>
-
             <li class="care__item">
-              <i class="ri-checkbox-fill"></i>
-              <p>
-                Place your cactus or succulent in a 
-                location with indirect light.
-              </p>
+              <i class="ri-checkbox-fill" aria-hidden="true"></i>
+              <p>Place your cactus or succulent in a location with indirect light.</p>
             </li>
-
             <li class="care__item">
-              <i class="ri-checkbox-fill"></i>
-              <p>
-                Do not water more than necessary, as 
-                it can accumulate too much water and 
-                the plant will rot.
-              </p>
+              <i class="ri-checkbox-fill" aria-hidden="true"></i>
+              <p>Do not water more than necessary, as it can accumulate too much water and the plant will rot.</p>
             </li>
-
             <li class="care__item">
-              <i class="ri-checkbox-fill"></i>
-              <p>
-                Do not expose to high temperatures, as 
-                succulent plants are not fans of 
-                extremes.
-              </p>
+              <i class="ri-checkbox-fill" aria-hidden="true"></i>
+              <p>Do not expose to high temperatures, as succulent plants are not fans of extremes.</p>
             </li>
           </ul>
         </div>
-
       </section>
 
       <!--==================== CONTACT ====================-->
-      <section class="contact section" id="contact">
-        <h2 class="section__title">
-          YOU WANT A CACTUS <br> CONTACT US
+      <section class="contact section" id="contact" aria-labelledby="contact-title">
+        <h2 class="section__title" id="contact-title">
+          You want a cactus? <br />
+          Contact us
         </h2>
 
         <div class="contact__container container grid">
-          <img src="assets/img/contact-cactus.png" alt="image" class="contact__img">
+          <img
+            class="contact__img"
+            src="assets/img/contact-cactus.png"
+            alt="Two cacti side by side in a pot"
+            width="1200"
+            height="1453"
+            loading="lazy"
+            decoding="async"
+            data-reveal
+            data-reveal-delay="200"
+          />
 
-          <div class="contact__content">
+          <div class="contact__content" data-reveal>
             <div>
               <h3 class="contact__title">Write to us</h3>
-
-              <div class="contact__social">
-                <a href="https://api.whatsapp.com/send?phone=51123456789&text=Hello, more information!" target="_blank">
-                  <i class="ri-whatsapp-fill"></i>
-                </a>
-
-                <a href="https://m.me/bedimcode" target="_blank">
-                  <i class="ri-messenger-fill"></i>
-                </a>
-
-                <a href="mailto:examplemail@correo.com" target="_blank">
-                  <i class="ri-mail-fill"></i>
-                </a>
-              </div>
-
+              <ul class="contact__social" role="list">
+                <li>
+                  <a
+                    href="https://api.whatsapp.com/send?phone=51123456789&amp;text=Hello%2C%20more%20information!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp (opens in a new tab)"
+                  >
+                    <i class="ri-whatsapp-fill" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://m.me/bedimcode"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Messenger (opens in a new tab)"
+                  >
+                    <i class="ri-messenger-fill" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:examplemail@correo.com" aria-label="Email">
+                    <i class="ri-mail-fill" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
             </div>
 
             <div>
               <h3 class="contact__title">Call us at the numbers</h3>
-
-              <address class="contact__info">
-                +00-987-7654-321 <br>
-                +11-012345
-              </address>
+              <p class="contact__info">
+                <a href="tel:+009877654321">+00-987-7654-321</a><br />
+                <a href="tel:+11012345">+11-012345</a>
+              </p>
             </div>
 
             <div>
               <h3 class="contact__title">Find us here</h3>
-
               <address class="contact__info">
-                Lima - Sun City - Peru <br>
+                Lima - Sun City - Peru <br />
                 Av. Moon #4321
               </address>
             </div>
@@ -320,90 +369,68 @@
     </main>
 
     <!--==================== FOOTER ====================-->
-    <footer class="footer">
+    <footer class="footer" data-reveal>
       <div class="footer__container container grid">
         <div>
-          <a href="#" class="footer__logo">
-            <i class="ri-cactus-line">Cactus</i>
+          <a href="#home" class="footer__logo">
+            <img src="assets/img/DClogo.png" alt="Cactus — back to top" width="527" height="474" loading="lazy" decoding="async" />
           </a>
-
           <p class="footer__description">
-            Choose the best <br> plants for your home.
+            Choose the best <br />
+            plants for your home.
           </p>
         </div>
 
-
         <div class="footer__content grid">
+          <nav aria-labelledby="footer-company">
+            <h3 class="footer__title" id="footer-company">Company</h3>
+            <ul class="footer__links" role="list">
+              <li><a href="#home" class="footer__link">About us</a></li>
+              <li><a href="#shop" class="footer__link">Products</a></li>
+              <li><a href="#new" class="footer__link">Features</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-info">
+            <h3 class="footer__title" id="footer-info">Information</h3>
+            <ul class="footer__links" role="list">
+              <li><a href="#new" class="footer__link">Blogs &amp; news</a></li>
+              <li><a href="#contact" class="footer__link">Contact us</a></li>
+              <li><a href="#care" class="footer__link">FAQs</a></li>
+            </ul>
+          </nav>
+
           <div>
-            <h3 class="footer__title">COMPANY</h3>
-
-            <ul class="footer__links">
+            <h3 class="footer__title">Social media</h3>
+            <ul class="footer__social" role="list">
               <li>
-                <a href="#" class="footer__link">About Us</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Facebook (opens in a new tab)">
+                  <i class="ri-facebook-circle-fill" aria-hidden="true"></i>
+                </a>
               </li>
-
               <li>
-                <a href="#" class="footer__link">Products</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram (opens in a new tab)">
+                  <i class="ri-instagram-fill" aria-hidden="true"></i>
+                </a>
               </li>
-
               <li>
-                <a href="#" class="footer__link">Features</a>
+                <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="X (opens in a new tab)">
+                  <i class="ri-twitter-x-line" aria-hidden="true"></i>
+                </a>
               </li>
             </ul>
-          </div>
-
-          <div>
-            <h3 class="footer__title">INFORMATION</h3>
-
-            <ul class="footer__links">
-              <li>
-                <a href="#" class="footer__link">Blogs & News</a>
-              </li>
-
-              <li>
-                <a href="#" class="footer__link">Contacts Us</a>
-              </li>
-
-              <li>
-                <a href="#" class="footer__link">FAQs</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="footer__title">SOCIAL MEDIA</h3>
-              
-            <div class="footer__social">
-              <a href="https://www.facebook.com/" target="_blank" class="footer__social-link">
-                <i class="ri-facebook-circle-fill"></i>
-              </a>
-
-              <a href="https://www.instagram.com/" target="_blank" class="footer__social-link">
-                <i class="ri-instagram-fill"></i>
-              </a>
-
-              <a href="https://twitter.com/" target="_blank" class="footer__social-link">
-                <i class="ri-twitter-x-line"></i>
-              </a>
-            </div>
           </div>
         </div>
       </div>
-      
-        <span class="footer__copy">
-          &#169; All Rights Reserved By Bedimcode
-        </span>
 
+      <p class="footer__copy">
+        &copy; <span id="year">2026</span> Cactus. All rights reserved. Original design by Bedimcode.
+      </p>
     </footer>
 
-    <!--========== SCROLL UP ==========-->
-    <a href="#" class="scrollup" id="scroll-up">
-      <i class="ri-arrow-up-line"></i>
+    <!--==================== SCROLL UP ====================-->
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Back to top">
+      <i class="ri-arrow-up-line" aria-hidden="true"></i>
     </a>
-    <!--=============== SCROLLREVEAL ===============-->
-    <script src="assets/js/scrollreveal.min.js"></script>
-
-    <!--=============== MAIN JS ===============-->
-    <script src="assets/js/main.js"></script>
   </body>
 </html>
